@@ -2,6 +2,14 @@
 
 All notable changes to the NHZ Climate integration are documented here.
 
+## 0.15.0 - 2026-12-08
+
+- Preserve the exact local-calendar window and its semantics for daily and
+  rolling seven-day climate profiles.
+- Pass through the separate historical distributions for daily mean, minimum,
+  maximum, sum and circular mean so dashboard consumers can compare like with
+  like instead of pairing an observed daily extreme with a daily-median band.
+
 ## 0.14.1 - 2026-11-02
 
 - Isolate unavailable or internally inconsistent precipitation-comparison

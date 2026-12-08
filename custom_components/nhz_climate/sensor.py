@@ -757,9 +757,17 @@ class NhzClimateComparisonSensor(NhzClimateComparisonBase):
             "daily_normal": daily.get("daily", []),
             "daily_all": daily_all.get("daily", []),
             "daily_statistic": daily.get("statistic"),
+            # The nested reference distributions select the matching daily
+            # statistic (mean/min/max/sum/circular mean); retain the API
+            # window metadata so a card never labels a calendar week as a
+            # rolling seven-day window.
+            "daily_window_days": daily.get("window_days"),
+            "daily_window_semantics": daily.get("window_semantics"),
             "seven_day_normal": seven_day.get("daily", []),
             "seven_day_all": seven_day_all.get("daily", []),
             "seven_day_statistic": seven_day.get("statistic"),
+            "seven_day_window_days": seven_day.get("window_days"),
+            "seven_day_window_semantics": seven_day.get("window_semantics"),
             "forecast_entity": self.coordinator.data.get("forecast_entity"),
             "forecast_availability": regional.get("availability"),
             "forecast_stale": regional.get("stale"),
@@ -899,9 +907,16 @@ class NhzClimateVariableProfileSensor(
             "daily_normal": daily.get("daily", []),
             "daily_all": daily_all.get("daily", []),
             "daily_statistic": daily.get("statistic"),
+            # Preserve the distribution and its period semantics verbatim.
+            # The dashboard needs this to match the observed statistic rather
+            # than comparing daily minima/maxima with a median-day band.
+            "daily_window_days": daily.get("window_days"),
+            "daily_window_semantics": daily.get("window_semantics"),
             "seven_day_normal": seven_day.get("daily", []),
             "seven_day_all": seven_day_all.get("daily", []),
             "seven_day_statistic": seven_day.get("statistic"),
+            "seven_day_window_days": seven_day.get("window_days"),
+            "seven_day_window_semantics": seven_day.get("window_semantics"),
             "profile_date": self.coordinator.data.get("profiles", {}).get("date"),
             "forecast_field": forecast_field,
             "hourly_forecast": (
