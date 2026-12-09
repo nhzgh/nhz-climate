@@ -512,6 +512,20 @@ def _variable_profile(
     )
 
 
+def _windowed_variable_profile(
+    coordinator: NhzClimateCoordinator, container_key: str, variable: str
+) -> dict[str, Any]:
+    profile = _variable_profile(coordinator, container_key, variable)
+    if not profile:
+        return {}
+    response = coordinator.data[container_key]
+    return {
+        **profile,
+        "window_days": response.get("window_days"),
+        "window_semantics": response.get("window_semantics"),
+    }
+
+
 async def async_setup_entry(
     hass,
     entry: NhzClimateConfigEntry,
@@ -721,11 +735,11 @@ class NhzClimateComparisonSensor(NhzClimateComparisonBase):
 
     @property
     def extra_state_attributes(self) -> dict[str, Any]:
-        daily = _variable_profile(self.coordinator, "daily_profiles", "temperature_2m")
+        daily = _windowed_variable_profile(self.coordinator, "daily_profiles", "temperature_2m")
         daily_all = _variable_profile(
             self.coordinator, "daily_profiles_all", "temperature_2m"
         )
-        seven_day = _variable_profile(
+        seven_day = _windowed_variable_profile(
             self.coordinator, "seven_day_profiles", "temperature_2m"
         )
         seven_day_all = _variable_profile(
@@ -887,9 +901,9 @@ class NhzClimateVariableProfileSensor(
         all_profile = self._profile("profiles_all") or {}
         point = self.current_point or {}
         source = self.coordinator.hass.states.get(self.source_entity)
-        daily = self._profile("daily_profiles") or {}
+        daily = _windowed_variable_profile(self.coordinator, "daily_profiles", self.variable)
         daily_all = self._profile("daily_profiles_all") or {}
-        seven_day = self._profile("seven_day_profiles") or {}
+        seven_day = _windowed_variable_profile(self.coordinator, "seven_day_profiles", self.variable)
         seven_day_all = self._profile("seven_day_profiles_all") or {}
         forecast_field = FORECAST_FIELDS.get(self.variable)
         regional = self.coordinator.data.get("regional_forecast", {})

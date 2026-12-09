@@ -2,6 +2,10 @@
 
 All notable changes to the NHZ Climate integration are documented here.
 
+## 0.15.1 - 2026-12-09
+
+- Restores observed climate curves by forwarding the API's day and rolling-window metadata to dashboard profile entities.
+
 ## 0.15.0 - 2026-12-08
 
 - Preserve the exact local-calendar window and its semantics for daily and
